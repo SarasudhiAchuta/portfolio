@@ -1,6 +1,19 @@
 import { useState } from 'react';
-import { Award, BadgeCheck, ExternalLink, Eye, Linkedin, Plus, Trash2, X } from 'lucide-react';
+import {
+  Award,
+  BadgeCheck,
+  ExternalLink,
+  Eye,
+  FileImage,
+  FileUp,
+  Linkedin,
+  Loader2,
+  Plus,
+  Trash2,
+  X,
+} from 'lucide-react';
 import { CERTIFICATES, PROFILE } from '../data/portfolioData';
+import { convertCertificateFileToImages } from '../utils/pdfToImages';
 import CertificateModal from './CertificateModal';
 import Reveal from './Reveal';
 
@@ -57,6 +70,10 @@ export default function CertificationsSection() {
   });
   const [selectedCert, setSelectedCert] = useState(null);
   const [showAddForm, setShowAddForm] = useState(false);
+  const [convertingFormPdf, setConvertingFormPdf] = useState(false);
+  const [formPdfError, setFormPdfError] = useState('');
+  const [formImages, setFormImages] = useState([]);
+  const [formFileName, setFormFileName] = useState('');
   const [form, setForm] = useState({
     title: '',
     issuer: '',
@@ -68,10 +85,51 @@ export default function CertificationsSection() {
 
   const allCertificates = [...customCerts, ...CERTIFICATES];
 
+  const handleFormFileChange = async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    setFormPdfError('');
+    setConvertingFormPdf(true);
+    try {
+      const result = await convertCertificateFileToImages(file);
+      setFormImages(result.images);
+      setFormFileName(file.name);
+    } catch (err) {
+      setFormPdfError(err instanceof Error ? err.message : 'Failed to convert file.');
+      setFormImages([]);
+      setFormFileName('');
+    } finally {
+      setConvertingFormPdf(false);
+    }
+  };
+
+  const handleAttachImages = (id, images) => {
+    const updated = { ...certImages, [id]: images };
+    setCertImages(updated);
+    try {
+      localStorage.setItem(CERT_IMAGES_STORAGE_KEY, JSON.stringify(updated));
+    } catch {
+      // Ignore storage quota errors
+    }
+  };
+
+  const handleResetImages = (id) => {
+    const updated = { ...certImages };
+    delete updated[id];
+    setCertImages(updated);
+    try {
+      localStorage.setItem(CERT_IMAGES_STORAGE_KEY, JSON.stringify(updated));
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
   const handleAddCertificate = (event) => {
     event.preventDefault();
+    const id = `custom-${Date.now()}`;
     const newCert = {
-      id: `custom-${Date.now()}`,
+      id,
       badge: 'Verified Credential',
       category: 'Certificate',
       title: form.title.trim(),
@@ -91,6 +149,10 @@ export default function CertificationsSection() {
       // Ignore storage errors
     }
 
+    if (formImages.length > 0) {
+      handleAttachImages(id, formImages);
+    }
+
     setForm({
       title: '',
       issuer: '',
@@ -99,6 +161,9 @@ export default function CertificationsSection() {
       credentialId: '',
       credentialUrl: '',
     });
+    setFormImages([]);
+    setFormFileName('');
+    setFormPdfError('');
     setShowAddForm(false);
   };
 
@@ -110,27 +175,13 @@ export default function CertificationsSection() {
     } catch {
       // Ignore storage errors
     }
+    handleResetImages(id);
   };
 
-  const handleAttachImage = (id, dataUrl) => {
-    const updated = { ...certImages, [id]: dataUrl };
-    setCertImages(updated);
-    try {
-      localStorage.setItem(CERT_IMAGES_STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      // Ignore storage quota errors
-    }
-  };
-
-  const handleResetImage = (id) => {
-    const updated = { ...certImages };
-    delete updated[id];
-    setCertImages(updated);
-    try {
-      localStorage.setItem(CERT_IMAGES_STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      // Ignore storage errors
-    }
+  const getImagesForCert = (id) => {
+    const entry = certImages[id];
+    if (!entry) return [];
+    return Array.isArray(entry) ? entry : [entry];
   };
 
   return (
@@ -147,7 +198,7 @@ export default function CertificationsSection() {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
                 Click <span className="font-semibold text-zinc-200">View Certificate</span> on any
-                card to inspect the full verified credential directly on this page.
+                card to view the credential or upload a real PDF to convert &amp; preview it as an image.
               </p>
             </div>
 
@@ -173,13 +224,13 @@ export default function CertificationsSection() {
           </div>
         </Reveal>
 
-        {/* Interactive Add Certificate Form */}
+        {/* Interactive Add Certificate Form with PDF-to-Image Converter */}
         {showAddForm && (
           <form
             onSubmit={handleAddCertificate}
             className="animate-modal-pop mt-8 rounded-2xl border border-amber-500/30 bg-zinc-900/80 p-6"
           >
-            <h3 className="text-sm font-bold text-white">Add a New Certificate</h3>
+            <h3 className="text-sm font-bold text-white">Add a New Certificate (Supports PDF to Image)</h3>
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <input
                 type="text"
@@ -226,10 +277,46 @@ export default function CertificationsSection() {
               onChange={(e) => setForm({ ...form, summary: e.target.value })}
               className="mt-4 w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-amber-500 focus:outline-none"
             />
+
+            {/* PDF / Image upload converter */}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-zinc-800 bg-zinc-950/70 p-4">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/20">
+                {convertingFormPdf ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <FileUp className="h-4 w-4" />
+                )}
+                <span>
+                  {convertingFormPdf
+                    ? 'Converting PDF to image...'
+                    : 'Attach PDF or Image Certificate'}
+                </span>
+                <input
+                  type="file"
+                  accept="application/pdf,.pdf,image/*"
+                  onChange={handleFormFileChange}
+                  className="hidden"
+                />
+              </label>
+
+              {formImages.length > 0 && (
+                <div className="flex items-center gap-3 text-xs text-emerald-300">
+                  <FileImage className="h-4 w-4" />
+                  <span>
+                    Converted {formFileName} ({formImages.length} page{formImages.length > 1 ? 's' : ''})
+                  </span>
+                </div>
+              )}
+              {formPdfError && (
+                <p className="text-xs text-rose-300">{formPdfError}</p>
+              )}
+            </div>
+
             <div className="mt-4 flex justify-end">
               <button
                 type="submit"
-                className="rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 px-5 py-2 text-xs font-semibold text-white transition hover:brightness-110"
+                disabled={convertingFormPdf}
+                className="rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 px-5 py-2 text-xs font-semibold text-white transition hover:brightness-110 disabled:opacity-60"
               >
                 Save Certificate
               </button>
@@ -241,7 +328,7 @@ export default function CertificationsSection() {
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {allCertificates.map((cert, index) => {
             const theme = CERT_THEMES[index % CERT_THEMES.length];
-            const hasImage = Boolean(certImages[cert.id]);
+            const cardImages = getImagesForCert(cert.id);
             return (
               <Reveal key={cert.id} delay={index * 110}>
                 <article
@@ -289,6 +376,21 @@ export default function CertificationsSection() {
                       </p>
                     )}
 
+                    {/* Inline Thumbnail Preview when a PDF/Image has been converted & attached */}
+                    {cardImages.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedCert(cert)}
+                        className="mt-4 block w-full overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 text-left transition hover:border-cyan-400/50"
+                      >
+                        <img
+                          src={cardImages[0]}
+                          alt={`${cert.title} preview`}
+                          className="h-36 w-full object-cover object-top"
+                        />
+                      </button>
+                    )}
+
                     {cert.credentialId && (
                       <p className="mt-3 inline-block rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1 font-mono text-[11px] text-zinc-300">
                         {cert.credentialId}
@@ -303,7 +405,7 @@ export default function CertificationsSection() {
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition ${theme.btn}`}
                     >
                       <Eye className="h-3.5 w-3.5" />
-                      {hasImage ? 'View Certificate Image' : 'View Certificate'}
+                      {cardImages.length > 0 ? 'View Certificate Image' : 'View Certificate'}
                     </button>
 
                     {cert.credentialUrl && (
@@ -327,9 +429,9 @@ export default function CertificationsSection() {
 
       <CertificateModal
         certificate={selectedCert}
-        customImage={selectedCert ? certImages[selectedCert.id] : ''}
-        onAttachImage={handleAttachImage}
-        onResetImage={handleResetImage}
+        attachedImages={selectedCert ? getImagesForCert(selectedCert.id) : []}
+        onAttachImages={handleAttachImages}
+        onResetImages={handleResetImages}
         onClose={() => setSelectedCert(null)}
       />
     </section>

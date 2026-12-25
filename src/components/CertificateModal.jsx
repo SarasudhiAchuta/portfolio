@@ -1,15 +1,32 @@
-import { useEffect, useRef } from 'react';
-import { Award, BadgeCheck, ExternalLink, ImagePlus, RotateCcw, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  Award,
+  BadgeCheck,
+  Download,
+  ExternalLink,
+  FileUp,
+  Loader2,
+  RotateCcw,
+  X,
+} from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import { convertCertificateFileToImages } from '../utils/pdfToImages';
 
 export default function CertificateModal({
   certificate,
-  customImage,
-  onAttachImage,
-  onResetImage,
+  attachedImages,
+  onAttachImages,
+  onResetImages,
   onClose,
 }) {
   const fileInputRef = useRef(null);
+  const [converting, setConverting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+
+  useEffect(() => {
+    setErrorMsg('');
+    setConverting(false);
+  }, [certificate]);
 
   useEffect(() => {
     if (!certificate) return undefined;
@@ -31,17 +48,29 @@ export default function CertificateModal({
 
   if (!certificate) return null;
 
-  const handleFileChange = (event) => {
-    const file = event.target.files?.[0];
-    if (!file || !file.type.startsWith('image/')) return;
+  const images = Array.isArray(attachedImages)
+    ? attachedImages
+    : attachedImages
+      ? [attachedImages]
+      : [];
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        onAttachImage(certificate.id, reader.result);
+  const handleFileChange = async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    setErrorMsg('');
+    setConverting(true);
+    try {
+      const result = await convertCertificateFileToImages(file);
+      onAttachImages(certificate.id, result.images);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Failed to convert file.');
+    } finally {
+      setConverting(false);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
       }
-    };
-    reader.readAsDataURL(file);
+    }
   };
 
   return (
@@ -54,7 +83,7 @@ export default function CertificateModal({
       aria-modal="true"
       aria-labelledby="cert-modal-title"
     >
-      <div className="animate-modal-pop relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-gradient-to-br from-amber-400/40 via-fuchsia-500/35 to-cyan-400/40 p-[1px] shadow-2xl">
+      <div className="animate-modal-pop relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-gradient-to-br from-amber-400/40 via-fuchsia-500/35 to-cyan-400/40 p-[1px] shadow-2xl">
         <div className="relative rounded-2xl bg-zinc-950 p-6 sm:p-8">
           <button
             type="button"
@@ -65,7 +94,7 @@ export default function CertificateModal({
             <X className="h-4 w-4" />
           </button>
 
-          {/* Official-Style Digital Certificate Preview */}
+          {/* Official-Style Digital Certificate Preview or Converted PDF Image */}
           <div className="rounded-xl border border-amber-500/30 bg-gradient-to-br from-zinc-900 via-zinc-950 to-zinc-900 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
               <div className="flex items-center gap-2.5">
@@ -87,13 +116,27 @@ export default function CertificateModal({
               )}
             </div>
 
-            {customImage ? (
-              <div className="mt-5 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
-                <img
-                  src={customImage}
-                  alt={certificate.title}
-                  className="max-h-[46vh] w-full object-contain"
-                />
+            {converting ? (
+              <div className="flex flex-col items-center justify-center py-16 text-center">
+                <Loader2 className="h-8 w-8 animate-spin text-cyan-400" />
+                <p className="mt-3 text-sm font-medium text-zinc-200">
+                  Converting PDF into certificate image...
+                </p>
+              </div>
+            ) : images.length > 0 ? (
+              <div className="mt-5 space-y-4">
+                {images.map((imgSrc, idx) => (
+                  <div
+                    key={`${certificate.id}-page-${idx}`}
+                    className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900"
+                  >
+                    <img
+                      src={imgSrc}
+                      alt={`${certificate.title} — Page ${idx + 1}`}
+                      className="max-h-[55vh] w-full object-contain"
+                    />
+                  </div>
+                ))}
               </div>
             ) : (
               <div className="mt-6 text-center">
@@ -150,34 +193,52 @@ export default function CertificateModal({
             )}
           </div>
 
-          {/* Footer Actions */}
+          {errorMsg && (
+            <p className="mt-3 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+              {errorMsg}
+            </p>
+          )}
+
+          {/* Footer Actions: Real PDF-to-Image Upload + Download + Close */}
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/*"
+                accept="application/pdf,.pdf,image/*"
                 onChange={handleFileChange}
                 className="hidden"
-                aria-label="Attach certificate image"
+                aria-label="Upload PDF or image certificate"
               />
               <button
                 type="button"
+                disabled={converting}
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/20"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/20 disabled:opacity-60"
               >
-                <ImagePlus className="h-3.5 w-3.5" />
-                {customImage ? 'Change Certificate Image' : 'Attach Certificate Image'}
+                <FileUp className="h-3.5 w-3.5" />
+                {images.length > 0 ? 'Replace PDF / Image' : 'Upload PDF / Image (Auto-Convert)'}
               </button>
-              {customImage && (
-                <button
-                  type="button"
-                  onClick={() => onResetImage(certificate.id)}
-                  className="inline-flex items-center gap-1 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs text-zinc-300 transition hover:text-white"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                  Show Card View
-                </button>
+
+              {images.length > 0 && (
+                <>
+                  <a
+                    href={images[0]}
+                    download={`${certificate.id || 'certificate'}.jpg`}
+                    className="inline-flex items-center gap-1 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Save Image
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => onResetImages(certificate.id)}
+                    className="inline-flex items-center gap-1 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs text-zinc-300 transition hover:text-white"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    Card View
+                  </button>
+                </>
               )}
             </div>
 
