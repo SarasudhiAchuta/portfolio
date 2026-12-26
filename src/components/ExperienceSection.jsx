@@ -7,19 +7,19 @@ const INTERNSHIPS_STORAGE_KEY = 'portfolio_custom_internships';
 
 const INTERNSHIP_THEMES = [
   {
-    surface: 'bg-sand/85 border-moss',
-    badge: 'border-sage/60 bg-cream text-sage-deep',
-    hover: 'hover:border-sage hover:shadow-lg hover:shadow-sage/20',
+    surface: 'bg-teal/55 border-emerald/35',
+    badge: 'border-mint/40 bg-ocean-deep/75 text-mint',
+    hover: 'hover:border-mint/70 hover:shadow-lg hover:shadow-mint/10',
   },
   {
-    surface: 'bg-moss/45 border-sage/70',
-    badge: 'border-sage/60 bg-cream text-sage-deep',
-    hover: 'hover:border-sage-deep/50 hover:shadow-lg hover:shadow-sage/20',
+    surface: 'bg-ocean-deep/75 border-teal',
+    badge: 'border-emerald/45 bg-teal/70 text-mint',
+    hover: 'hover:border-emerald/80 hover:shadow-lg hover:shadow-emerald/15',
   },
   {
-    surface: 'bg-sand/85 border-moss',
-    badge: 'border-sage/60 bg-cream text-sage-deep',
-    hover: 'hover:border-sage hover:shadow-lg hover:shadow-sage/20',
+    surface: 'bg-teal/55 border-emerald/35',
+    badge: 'border-mint/40 bg-ocean-deep/75 text-mint',
+    hover: 'hover:border-mint/70 hover:shadow-lg hover:shadow-mint/10',
   },
 ];
 
@@ -90,18 +90,18 @@ export default function ExperienceSection() {
   };
 
   return (
-    <section id="internships" className="border-b border-moss/70 bg-sand/35 py-20">
+    <section id="internships" className="border-b border-teal/80 bg-teal/25 py-20">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-widest text-sage-deep">
+              <p className="text-xs font-bold uppercase tracking-widest text-mint">
                 Practical Experience
               </p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink">
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-snow">
                 Internships
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-mist sm:text-base">
                 Verified internship repositories and hands-on technical training programs.
               </p>
             </div>
@@ -109,9 +109,9 @@ export default function ExperienceSection() {
             <button
               type="button"
               onClick={() => setShowAddForm((prev) => !prev)}
-              className="inline-flex w-fit items-center gap-2 rounded-xl border border-sage/70 bg-moss/65 px-4 py-2.5 text-xs font-semibold text-ink transition hover:bg-sage/70"
+              className="inline-flex w-fit items-center gap-2 rounded-xl border border-emerald/55 bg-teal/75 px-4 py-2.5 text-xs font-semibold text-mint transition hover:border-mint hover:bg-teal"
             >
-              {showAddForm ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4 text-sage-deep" />}
+              {showAddForm ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4 text-mint" />}
               {showAddForm ? 'Cancel' : 'Add Internship'}
             </button>
           </div>
@@ -121,9 +121,9 @@ export default function ExperienceSection() {
         {showAddForm && (
           <form
             onSubmit={handleAddInternship}
-            className="animate-modal-pop mt-8 rounded-2xl border border-sage bg-sand/90 p-6 shadow-md"
+            className="animate-modal-pop mt-8 rounded-2xl border border-emerald/45 bg-ocean-deep/90 p-6 shadow-xl"
           >
-            <h3 className="text-sm font-bold text-ink">Add an Internship</h3>
+            <h3 className="text-sm font-bold text-snow">Add an Internship</h3>
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <input
                 type="text"
@@ -131,7 +131,7 @@ export default function ExperienceSection() {
                 placeholder="Role (e.g. Cloud Engineering Intern)"
                 value={form.role}
                 onChange={(e) => setForm({ ...form, role: e.target.value })}
-                className="rounded-xl border border-moss bg-cream/95 px-3.5 py-2.5 text-xs text-ink placeholder-ink-muted/70 focus:border-sage-deep focus:outline-none"
+                className="rounded-xl border border-teal bg-ocean px-3.5 py-2.5 text-xs text-snow placeholder-mist/60 focus:border-mint focus:outline-none"
               />
               <input
                 type="text"
@@ -139,28 +139,28 @@ export default function ExperienceSection() {
                 placeholder="Organization (e.g. AWS / AICTE)"
                 value={form.organization}
                 onChange={(e) => setForm({ ...form, organization: e.target.value })}
-                className="rounded-xl border border-moss bg-cream/95 px-3.5 py-2.5 text-xs text-ink placeholder-ink-muted/70 focus:border-sage-deep focus:outline-none"
+                className="rounded-xl border border-teal bg-ocean px-3.5 py-2.5 text-xs text-snow placeholder-mist/60 focus:border-mint focus:outline-none"
               />
               <input
                 type="text"
                 placeholder="Duration (e.g. May 2025 – Jul 2025)"
                 value={form.duration}
                 onChange={(e) => setForm({ ...form, duration: e.target.value })}
-                className="rounded-xl border border-moss bg-cream/95 px-3.5 py-2.5 text-xs text-ink placeholder-ink-muted/70 focus:border-sage-deep focus:outline-none"
+                className="rounded-xl border border-teal bg-ocean px-3.5 py-2.5 text-xs text-snow placeholder-mist/60 focus:border-mint focus:outline-none"
               />
               <input
                 type="text"
                 placeholder="Skills (comma-separated, e.g. AWS, React)"
                 value={form.skills}
                 onChange={(e) => setForm({ ...form, skills: e.target.value })}
-                className="rounded-xl border border-moss bg-cream/95 px-3.5 py-2.5 text-xs text-ink placeholder-ink-muted/70 focus:border-sage-deep focus:outline-none"
+                className="rounded-xl border border-teal bg-ocean px-3.5 py-2.5 text-xs text-snow placeholder-mist/60 focus:border-mint focus:outline-none"
               />
               <input
                 type="url"
                 placeholder="Repository or proof URL (optional)"
                 value={form.link}
                 onChange={(e) => setForm({ ...form, link: e.target.value })}
-                className="rounded-xl border border-moss bg-cream/95 px-3.5 py-2.5 text-xs text-ink placeholder-ink-muted/70 focus:border-sage-deep focus:outline-none sm:col-span-2"
+                className="rounded-xl border border-teal bg-ocean px-3.5 py-2.5 text-xs text-snow placeholder-mist/60 focus:border-mint focus:outline-none sm:col-span-2"
               />
             </div>
             <textarea
@@ -169,12 +169,12 @@ export default function ExperienceSection() {
               placeholder="Brief summary of responsibilities and outcomes..."
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
-              className="mt-4 w-full rounded-xl border border-moss bg-cream/95 px-3.5 py-2.5 text-xs text-ink placeholder-ink-muted/70 focus:border-sage-deep focus:outline-none"
+              className="mt-4 w-full rounded-xl border border-teal bg-ocean px-3.5 py-2.5 text-xs text-snow placeholder-mist/60 focus:border-mint focus:outline-none"
             />
             <div className="mt-4 flex justify-end">
               <button
                 type="submit"
-                className="rounded-xl border border-sage-deep/20 bg-gradient-to-r from-moss to-sage px-5 py-2 text-xs font-semibold text-ink transition hover:brightness-95"
+                className="rounded-xl bg-gradient-to-r from-emerald to-mint px-5 py-2 text-xs font-bold text-ocean-deep transition hover:brightness-105"
               >
                 Save Internship
               </button>
@@ -188,7 +188,7 @@ export default function ExperienceSection() {
             return (
               <Reveal key={item.id} delay={index * 110}>
                 <article
-                  className={`flex h-full flex-col justify-between rounded-2xl border p-6 shadow-sm transition duration-300 hover:-translate-y-1.5 ${theme.surface} ${theme.hover}`}
+                  className={`flex h-full flex-col justify-between rounded-2xl border p-6 shadow-lg transition duration-300 hover:-translate-y-1.5 ${theme.surface} ${theme.hover}`}
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -196,8 +196,8 @@ export default function ExperienceSection() {
                         <Briefcase className="h-4 w-4" />
                       </span>
                       <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center gap-1 rounded-full border border-moss bg-cream/90 px-2.5 py-1 text-[11px] font-semibold text-ink">
-                          <Calendar className="h-3 w-3 text-sage-deep" />
+                        <span className="inline-flex items-center gap-1 rounded-full border border-teal bg-ocean-deep/80 px-2.5 py-1 text-[11px] font-semibold text-mint">
+                          <Calendar className="h-3 w-3 text-emerald" />
                           {item.duration}
                         </span>
                         {item.isCustom && (
@@ -205,7 +205,7 @@ export default function ExperienceSection() {
                             type="button"
                             onClick={() => handleRemoveCustom(item.id)}
                             aria-label="Remove added internship"
-                            className="rounded-lg border border-moss bg-cream p-1.5 text-ink-muted transition hover:text-ink"
+                            className="rounded-lg border border-teal bg-ocean-deep p-1.5 text-mist transition hover:text-mint"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -213,11 +213,11 @@ export default function ExperienceSection() {
                       </div>
                     </div>
 
-                    <p className="mt-4 text-xs font-bold uppercase tracking-wider text-sage-deep">
+                    <p className="mt-4 text-xs font-bold uppercase tracking-wider text-mint">
                       {item.organization}
                     </p>
-                    <h3 className="mt-1 text-lg font-bold text-ink">{item.role}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                    <h3 className="mt-1 text-lg font-bold text-snow">{item.role}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-mist">
                       {item.description}
                     </p>
 
@@ -226,7 +226,7 @@ export default function ExperienceSection() {
                         {item.skills.map((skill) => (
                           <span
                             key={skill}
-                            className="rounded-md border border-moss bg-cream/90 px-2.5 py-1 text-[11px] font-semibold text-ink"
+                            className="rounded-md border border-teal bg-ocean-deep/75 px-2.5 py-1 text-[11px] font-semibold text-mint"
                           >
                             {skill}
                           </span>
@@ -239,7 +239,7 @@ export default function ExperienceSection() {
                     href={item.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-5 inline-flex items-center gap-1.5 border-t border-moss pt-4 text-xs font-bold text-sage-deep transition hover:text-ink"
+                    className="mt-5 inline-flex items-center gap-1.5 border-t border-teal pt-4 text-xs font-bold text-mint transition hover:text-emerald"
                   >
                     View repository
                     <ExternalLink className="h-3.5 w-3.5" />
