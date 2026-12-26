@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+@theme {
+  --color-cream: #FBE8CE;
+  --color-sand: #E4DFB5;
+  --color-moss: #C3CC9B;
+  --color-sage: #9AB17A;
+  --color-sage-deep: #4F6337;
+  --color-ink: #1E2819;
+  --color-ink-muted: #4B5940;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

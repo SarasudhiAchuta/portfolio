@@ -12,18 +12,18 @@ export default function ProjectsSection({ onSelectProject }) {
       : PROJECTS.filter((project) => project.category === activeCategory);
 
   return (
-    <section id="projects" className="border-b border-zinc-900 py-20">
+    <section id="projects" className="border-b border-moss/70 bg-cream py-20">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="bg-gradient-to-r from-fuchsia-400 to-amber-400 bg-clip-text text-xs font-semibold uppercase tracking-widest text-transparent">
+              <p className="text-xs font-bold uppercase tracking-widest text-sage-deep">
                 Project Portfolio
               </p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink">
                 Case Studies &amp; Live Repositories
               </h2>
-              <p className="mt-3 max-w-2xl text-sm text-zinc-400 sm:text-base">
+              <p className="mt-3 max-w-2xl text-sm text-ink-muted sm:text-base">
                 Filter by engineering focus and select any project card to inspect the problem,
                 architecture solution, and GitHub source.
               </p>
@@ -42,8 +42,8 @@ export default function ProjectsSection({ onSelectProject }) {
                     onClick={() => setActiveCategory(category)}
                     className={`rounded-xl px-4 py-2 text-xs font-semibold transition duration-200 ${
                       isActive
-                        ? 'bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-500 text-white shadow-md shadow-indigo-500/25'
-                        : 'border border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-700 hover:text-white'
+                        ? 'border border-sage-deep/20 bg-gradient-to-r from-moss to-sage text-ink shadow-md shadow-sage/25'
+                        : 'border border-moss bg-sand/70 text-ink-muted hover:border-sage hover:text-ink'
                     }`}
                   >
                     {category}
@@ -68,30 +68,30 @@ export default function ProjectsSection({ onSelectProject }) {
                 }}
                 role="button"
                 tabIndex={0}
-                className="group flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 transition duration-300 hover:-translate-y-2 hover:border-fuchsia-500/50 hover:shadow-xl hover:shadow-fuchsia-500/10"
+                className="group flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-moss bg-sand/75 p-6 shadow-sm transition duration-300 hover:-translate-y-2 hover:border-sage hover:shadow-xl hover:shadow-sage/20"
               >
                 <div>
                   {/* Editorial Showcase Header */}
                   <div
-                    className={`mb-5 flex h-40 flex-col justify-between rounded-xl border border-zinc-800 bg-gradient-to-br ${project.accentGradient} p-4 transition duration-300 group-hover:scale-[1.01] group-hover:border-cyan-400/40`}
+                    className={`mb-5 flex h-40 flex-col justify-between rounded-xl border border-moss bg-gradient-to-br ${project.accentGradient} p-4 transition duration-300 group-hover:scale-[1.01] group-hover:border-sage`}
                   >
                     <div className="flex items-center justify-between">
                       <span
-                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${project.badgeColor}`}
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${project.badgeColor}`}
                       >
                         {project.category}
                       </span>
-                      <span className="text-xs font-semibold text-zinc-400">
+                      <span className="text-xs font-bold text-sage-deep">
                         {project.number}
                       </span>
                     </div>
                     <div>
-                      <p className="text-base font-bold text-white">{project.title}</p>
-                      <p className="mt-0.5 text-xs text-zinc-300">{project.subtitle}</p>
+                      <p className="text-base font-bold text-ink">{project.title}</p>
+                      <p className="mt-0.5 text-xs font-medium text-ink-muted">{project.subtitle}</p>
                     </div>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-zinc-400">
+                  <p className="text-sm leading-relaxed text-ink-muted">
                     {project.shortSummary}
                   </p>
 
@@ -99,7 +99,7 @@ export default function ProjectsSection({ onSelectProject }) {
                     {project.stack.slice(0, 4).map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-[11px] font-medium text-cyan-200"
+                        className="rounded-md border border-moss bg-cream/90 px-2.5 py-1 text-[11px] font-semibold text-ink"
                       >
                         {tech}
                       </span>
@@ -107,7 +107,7 @@ export default function ProjectsSection({ onSelectProject }) {
                   </div>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-zinc-800/80 pt-4 text-xs font-semibold text-fuchsia-300">
+                <div className="mt-6 flex items-center justify-between border-t border-moss pt-4 text-xs font-bold text-sage-deep">
                   <span>View case study</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </div>

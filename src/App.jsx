@@ -14,7 +14,7 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
+    <div className="min-h-screen bg-cream text-ink">
       <Navbar />
 
       <main>
@@ -27,14 +27,14 @@ export default function App() {
         <ContactSection />
       </main>
 
-      <footer className="border-t border-zinc-900 py-8 text-center text-xs text-zinc-500">
-        <div className="mx-auto mb-4 h-px max-w-xs bg-gradient-to-r from-transparent via-fuchsia-500/50 to-transparent" />
+      <footer className="border-t border-moss/70 bg-sand/40 py-8 text-center text-xs text-ink-muted">
+        <div className="mx-auto mb-4 h-px max-w-xs bg-gradient-to-r from-transparent via-sage to-transparent" />
         &copy; {new Date().getFullYear()} {PROFILE.name} &bull;{' '}
         <a
           href={PROFILE.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-cyan-400 transition hover:text-cyan-300 hover:underline"
+          className="font-semibold text-sage-deep transition hover:text-ink hover:underline"
         >
           GitHub
         </a>{' '}
@@ -43,7 +43,7 @@ export default function App() {
           href={PROFILE.linkedinUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-fuchsia-400 transition hover:text-fuchsia-300 hover:underline"
+          className="font-semibold text-sage-deep transition hover:text-ink hover:underline"
         >
           LinkedIn
         </a>
