@@ -78,39 +78,39 @@ export default function CertificateModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ocean-deep/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-forest-deep/80 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="cert-modal-title"
     >
-      <div className="animate-modal-pop relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-gradient-to-br from-mint/55 via-emerald/55 to-teal p-[1.5px] shadow-2xl">
-        <div className="relative rounded-2xl bg-ocean-deep p-6 sm:p-8">
+      <div className="animate-modal-pop relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-gradient-to-br from-seafoam/55 via-jade/60 to-forest p-[1.5px] shadow-2xl">
+        <div className="relative rounded-2xl bg-forest-deep p-6 sm:p-8">
           <button
             type="button"
             onClick={onClose}
             aria-label="Close certificate preview"
-            className="absolute right-5 top-5 rounded-lg border border-teal bg-ocean p-1.5 text-mist transition hover:border-mint hover:text-mint"
+            className="absolute right-5 top-5 rounded-lg border border-jade/50 bg-forest p-1.5 text-seafoam transition hover:border-icemint hover:text-icemint"
           >
             <X className="h-4 w-4" />
           </button>
 
           {/* Official-Style Digital Certificate Preview or Converted PDF Image */}
-          <div className="rounded-xl border border-emerald/45 bg-gradient-to-br from-ocean via-ocean-deep to-teal/70 p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-teal pb-4">
+          <div className="rounded-xl border border-jade/55 bg-gradient-to-br from-forest via-forest-deep to-jade/30 p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-jade/45 pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="rounded-lg border border-emerald/45 bg-teal/70 p-2 text-mint">
+                <div className="rounded-lg border border-jade/50 bg-jade/25 p-2 text-icemint">
                   <Award className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-mint">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-seafoam">
                     {certificate.category || 'Verified Certificate'}
                   </p>
-                  <p className="text-xs font-medium text-mist">{certificate.issuer}</p>
+                  <p className="text-xs font-medium text-icemint/85">{certificate.issuer}</p>
                 </div>
               </div>
               {certificate.badge && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-emerald/50 bg-emerald/20 px-3 py-1 text-xs font-bold text-mint">
-                  <BadgeCheck className="h-3.5 w-3.5 text-mint" />
+                <span className="inline-flex items-center gap-1 rounded-full border border-seafoam/45 bg-jade/30 px-3 py-1 text-xs font-bold text-icemint">
+                  <BadgeCheck className="h-3.5 w-3.5 text-seafoam" />
                   {certificate.badge}
                 </span>
               )}
@@ -118,8 +118,8 @@ export default function CertificateModal({
 
             {converting ? (
               <div className="flex flex-col items-center justify-center py-16 text-center">
-                <Loader2 className="h-8 w-8 animate-spin text-mint" />
-                <p className="mt-3 text-sm font-semibold text-snow">
+                <Loader2 className="h-8 w-8 animate-spin text-seafoam" />
+                <p className="mt-3 text-sm font-semibold text-icemint">
                   Converting PDF into certificate image...
                 </p>
               </div>
@@ -128,7 +128,7 @@ export default function CertificateModal({
                 {images.map((imgSrc, idx) => (
                   <div
                     key={`${certificate.id}-page-${idx}`}
-                    className="overflow-hidden rounded-xl border border-teal bg-ocean"
+                    className="overflow-hidden rounded-xl border border-jade/50 bg-forest"
                   >
                     <img
                       src={imgSrc}
@@ -141,22 +141,22 @@ export default function CertificateModal({
             ) : (
               <div className="mt-6 text-center">
                 {certificate.subtitle && (
-                  <p className="text-xs font-semibold text-mist">{certificate.subtitle}</p>
+                  <p className="text-xs font-semibold text-seafoam">{certificate.subtitle}</p>
                 )}
-                <p className="mt-3 text-xs uppercase tracking-widest text-mist/80">
+                <p className="mt-3 text-xs uppercase tracking-widest text-seafoam/80">
                   This certificate is awarded to
                 </p>
-                <p className="mt-1 bg-gradient-to-r from-snow via-mint to-emerald bg-clip-text text-2xl font-extrabold tracking-tight text-transparent sm:text-3xl">
+                <p className="mt-1 bg-gradient-to-r from-icemint via-seafoam to-icemint bg-clip-text text-2xl font-extrabold tracking-tight text-transparent sm:text-3xl">
                   {PROFILE.name}
                 </p>
                 <h3
                   id="cert-modal-title"
-                  className="mt-4 text-lg font-bold text-mint sm:text-xl"
+                  className="mt-4 text-lg font-bold text-icemint sm:text-xl"
                 >
                   {certificate.title}
                 </h3>
                 {certificate.summary && (
-                  <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-mist">
+                  <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-seafoam">
                     {certificate.summary}
                   </p>
                 )}
@@ -166,19 +166,19 @@ export default function CertificateModal({
                     {certificate.metrics.map((metric) => (
                       <div
                         key={metric.label}
-                        className="rounded-xl border border-teal bg-ocean-deep/85 px-3 py-2.5"
+                        className="rounded-xl border border-jade/50 bg-forest/85 px-3 py-2.5"
                       >
-                        <p className="text-[11px] font-medium text-mist">{metric.label}</p>
-                        <p className="mt-0.5 text-sm font-bold text-mint">{metric.value}</p>
+                        <p className="text-[11px] font-medium text-seafoam">{metric.label}</p>
+                        <p className="mt-0.5 text-sm font-bold text-icemint">{metric.value}</p>
                       </div>
                     ))}
                   </div>
                 )}
 
-                <div className="mt-6 flex flex-col items-center justify-between gap-2 border-t border-teal pt-4 text-xs text-mist sm:flex-row">
+                <div className="mt-6 flex flex-col items-center justify-between gap-2 border-t border-jade/45 pt-4 text-xs text-seafoam sm:flex-row">
                   <span className="font-medium">{certificate.date}</span>
                   {certificate.signatory && (
-                    <span className="font-semibold text-snow">{certificate.signatory}</span>
+                    <span className="font-semibold text-icemint">{certificate.signatory}</span>
                   )}
                 </div>
               </div>
@@ -186,7 +186,7 @@ export default function CertificateModal({
 
             {certificate.credentialId && (
               <div className="mt-4 text-center">
-                <span className="inline-block rounded-lg border border-teal bg-ocean-deep px-3 py-1 font-mono text-xs font-semibold text-mint">
+                <span className="inline-block rounded-lg border border-jade/50 bg-forest px-3 py-1 font-mono text-xs font-semibold text-icemint">
                   {certificate.credentialId}
                 </span>
               </div>
@@ -194,7 +194,7 @@ export default function CertificateModal({
           </div>
 
           {errorMsg && (
-            <p className="mt-3 rounded-lg border border-mint/40 bg-teal/60 px-3 py-2 text-xs font-medium text-mint">
+            <p className="mt-3 rounded-lg border border-seafoam/45 bg-jade/30 px-3 py-2 text-xs font-medium text-icemint">
               {errorMsg}
             </p>
           )}
@@ -214,9 +214,9 @@ export default function CertificateModal({
                 type="button"
                 disabled={converting}
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald/55 bg-teal/75 px-3.5 py-2 text-xs font-semibold text-mint transition hover:border-mint hover:bg-teal disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-jade/65 bg-jade/25 px-3.5 py-2 text-xs font-semibold text-icemint transition hover:border-seafoam hover:bg-jade/40 disabled:opacity-60"
               >
-                <FileUp className="h-3.5 w-3.5 text-mint" />
+                <FileUp className="h-3.5 w-3.5 text-seafoam" />
                 {images.length > 0 ? 'Replace PDF / Image' : 'Upload PDF / Image (Auto-Convert)'}
               </button>
 
@@ -225,15 +225,15 @@ export default function CertificateModal({
                   <a
                     href={images[0]}
                     download={`${certificate.id || 'certificate'}.jpg`}
-                    className="inline-flex items-center gap-1 rounded-xl border border-emerald/50 bg-emerald/20 px-3 py-2 text-xs font-semibold text-mint transition hover:bg-emerald/30"
+                    className="inline-flex items-center gap-1 rounded-xl border border-seafoam/45 bg-jade/30 px-3 py-2 text-xs font-semibold text-icemint transition hover:bg-jade/45"
                   >
-                    <Download className="h-3.5 w-3.5" />
+                    <Download className="h-3.5 w-3.5 text-seafoam" />
                     Save Image
                   </a>
                   <button
                     type="button"
                     onClick={() => onResetImages(certificate.id)}
-                    className="inline-flex items-center gap-1 rounded-xl border border-teal bg-ocean px-3 py-2 text-xs font-medium text-mist transition hover:text-snow"
+                    className="inline-flex items-center gap-1 rounded-xl border border-jade/50 bg-forest px-3 py-2 text-xs font-medium text-seafoam transition hover:text-icemint"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     Card View
@@ -248,7 +248,7 @@ export default function CertificateModal({
                   href={certificate.credentialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-teal bg-ocean px-4 py-2 text-xs font-semibold text-mint transition hover:border-mint"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-jade/50 bg-forest px-4 py-2 text-xs font-semibold text-seafoam transition hover:border-icemint hover:text-icemint"
                 >
                   LinkedIn Profile
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -257,7 +257,7 @@ export default function CertificateModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl bg-gradient-to-r from-emerald to-mint px-4 py-2 text-xs font-bold text-ocean-deep transition hover:brightness-105"
+                className="rounded-xl bg-gradient-to-r from-seafoam to-icemint px-4 py-2 text-xs font-bold text-forest transition hover:brightness-105"
               >
                 Close
               </button>

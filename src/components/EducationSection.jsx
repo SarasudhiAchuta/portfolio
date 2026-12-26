@@ -4,34 +4,34 @@ import Reveal from './Reveal';
 
 const EDU_THEMES = [
   {
-    surface: 'bg-teal/55 border-emerald/35',
-    bar: 'bg-gradient-to-r from-mint via-emerald to-teal',
-    icon: 'border-mint/40 bg-ocean-deep/75 text-mint',
-    dot: 'bg-mint',
-    hover: 'hover:border-mint/70 hover:shadow-lg hover:shadow-mint/10',
+    surface: 'bg-forest-deep/75 border-jade/45',
+    bar: 'bg-gradient-to-r from-icemint via-seafoam to-jade',
+    icon: 'border-seafoam/40 bg-forest/90 text-icemint',
+    dot: 'bg-seafoam',
+    hover: 'hover:border-seafoam/70 hover:shadow-jade/20',
   },
   {
-    surface: 'bg-ocean-deep/75 border-teal',
-    bar: 'bg-gradient-to-r from-emerald via-mint to-emerald',
-    icon: 'border-emerald/45 bg-teal/70 text-mint',
-    dot: 'bg-emerald',
-    hover: 'hover:border-emerald/80 hover:shadow-lg hover:shadow-emerald/15',
+    surface: 'bg-jade/15 border-jade/55',
+    bar: 'bg-gradient-to-r from-seafoam via-jade to-seafoam',
+    icon: 'border-jade/60 bg-forest-deep/85 text-seafoam',
+    dot: 'bg-icemint',
+    hover: 'hover:border-icemint/60 hover:shadow-jade/20',
   },
 ];
 
 export default function EducationSection() {
   return (
-    <section id="education" className="border-b border-teal/80 bg-ocean py-20">
+    <section id="education" className="border-b border-jade/40 bg-forest py-20">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-mint">
+            <p className="text-xs font-bold uppercase tracking-widest text-seafoam">
               Academic Background
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-snow">
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-icemint">
               Education
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-mist sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-seafoam sm:text-base">
               Academic foundation supporting cloud engineering, software architecture, and modern web development.
             </p>
           </div>
@@ -51,31 +51,31 @@ export default function EducationSection() {
                       <div className={`rounded-xl border p-2.5 ${theme.icon}`}>
                         <GraduationCap className="h-5 w-5" />
                       </div>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-teal bg-ocean-deep/80 px-3 py-1 text-xs font-semibold text-mint">
-                        <Calendar className="h-3.5 w-3.5 text-emerald" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-jade/50 bg-forest-deep/85 px-3 py-1 text-xs font-semibold text-icemint">
+                        <Calendar className="h-3.5 w-3.5 text-seafoam" />
                         {item.period}
                       </span>
                     </div>
 
-                    <h3 className="mt-5 text-lg font-bold text-snow">{item.degree}</h3>
-                    <p className="mt-1 text-sm font-semibold text-mint">
+                    <h3 className="mt-5 text-lg font-bold text-icemint">{item.degree}</h3>
+                    <p className="mt-1 text-sm font-semibold text-seafoam">
                       {item.institution}
                     </p>
 
                     {item.score && (
-                      <p className="mt-2 text-xs font-medium text-mist">
-                        Status: <span className="font-semibold text-snow">{item.score}</span>
+                      <p className="mt-2 text-xs font-medium text-seafoam/90">
+                        Status: <span className="font-semibold text-icemint">{item.score}</span>
                       </p>
                     )}
                   </div>
 
                   {item.highlights?.length > 0 && (
-                    <div className="mt-5 border-t border-teal pt-4">
-                      <p className="mb-2.5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-mist">
-                        <BookOpen className="h-3.5 w-3.5 text-emerald" />
+                    <div className="mt-5 border-t border-jade/40 pt-4">
+                      <p className="mb-2.5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-seafoam">
+                        <BookOpen className="h-3.5 w-3.5 text-icemint" />
                         Key Focus Areas
                       </p>
-                      <ul className="space-y-1.5 text-xs font-medium text-snow">
+                      <ul className="space-y-1.5 text-xs font-medium text-icemint">
                         {item.highlights.map((highlight) => (
                           <li key={highlight} className="flex items-center gap-2">
                             <span className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />

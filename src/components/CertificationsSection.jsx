@@ -22,32 +22,32 @@ const CERT_IMAGES_STORAGE_KEY = 'portfolio_certificate_images';
 
 const CERT_THEMES = [
   {
-    surface: 'bg-teal/55 border-emerald/35',
-    icon: 'border-mint/40 bg-ocean-deep/75 text-mint',
-    badge: 'border-emerald/50 bg-emerald/20 text-mint',
-    hover: 'hover:border-mint/70 hover:shadow-lg hover:shadow-mint/10',
-    btn: 'border-emerald/55 bg-ocean-deep/80 text-mint hover:border-mint hover:bg-ocean',
+    surface: 'bg-forest-deep/75 border-jade/45',
+    icon: 'border-seafoam/40 bg-forest/90 text-icemint',
+    badge: 'border-seafoam/40 bg-jade/25 text-icemint',
+    hover: 'hover:border-seafoam/70 hover:shadow-jade/20',
+    btn: 'border-jade/65 bg-forest/90 text-icemint hover:border-seafoam hover:bg-jade/30',
   },
   {
-    surface: 'bg-ocean-deep/75 border-teal',
-    icon: 'border-emerald/45 bg-teal/70 text-mint',
-    badge: 'border-mint/40 bg-teal/70 text-mint',
-    hover: 'hover:border-emerald/80 hover:shadow-lg hover:shadow-emerald/15',
-    btn: 'border-emerald/55 bg-teal/75 text-mint hover:border-mint hover:bg-teal',
+    surface: 'bg-jade/15 border-jade/55',
+    icon: 'border-jade/60 bg-forest-deep/85 text-seafoam',
+    badge: 'border-jade/55 bg-forest-deep/80 text-seafoam',
+    hover: 'hover:border-icemint/60 hover:shadow-jade/20',
+    btn: 'border-jade/65 bg-forest-deep/85 text-icemint hover:border-seafoam hover:bg-jade/30',
   },
   {
-    surface: 'bg-teal/55 border-emerald/35',
-    icon: 'border-mint/40 bg-ocean-deep/75 text-mint',
-    badge: 'border-emerald/50 bg-emerald/20 text-mint',
-    hover: 'hover:border-mint/70 hover:shadow-lg hover:shadow-mint/10',
-    btn: 'border-emerald/55 bg-ocean-deep/80 text-mint hover:border-mint hover:bg-ocean',
+    surface: 'bg-forest-deep/75 border-jade/45',
+    icon: 'border-seafoam/40 bg-forest/90 text-icemint',
+    badge: 'border-seafoam/40 bg-jade/25 text-icemint',
+    hover: 'hover:border-seafoam/70 hover:shadow-jade/20',
+    btn: 'border-jade/65 bg-forest/90 text-icemint hover:border-seafoam hover:bg-jade/30',
   },
   {
-    surface: 'bg-ocean-deep/75 border-teal',
-    icon: 'border-emerald/45 bg-teal/70 text-mint',
-    badge: 'border-mint/40 bg-teal/70 text-mint',
-    hover: 'hover:border-emerald/80 hover:shadow-lg hover:shadow-emerald/15',
-    btn: 'border-emerald/55 bg-teal/75 text-mint hover:border-mint hover:bg-teal',
+    surface: 'bg-jade/15 border-jade/55',
+    icon: 'border-jade/60 bg-forest-deep/85 text-seafoam',
+    badge: 'border-jade/55 bg-forest-deep/80 text-seafoam',
+    hover: 'hover:border-icemint/60 hover:shadow-jade/20',
+    btn: 'border-jade/65 bg-forest-deep/85 text-icemint hover:border-seafoam hover:bg-jade/30',
   },
 ];
 
@@ -185,19 +185,19 @@ export default function CertificationsSection() {
   };
 
   return (
-    <section id="certificates" className="border-b border-teal/80 bg-teal/25 py-20">
+    <section id="certificates" className="border-b border-jade/40 bg-forest-deep/45 py-20">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-widest text-mint">
+              <p className="text-xs font-bold uppercase tracking-widest text-seafoam">
                 Credentials
               </p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-snow">
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-icemint">
                 Certificates &amp; Licenses
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-mist sm:text-base">
-                Click <span className="font-semibold text-snow">View Certificate</span> on any
+              <p className="mt-3 text-sm leading-relaxed text-seafoam sm:text-base">
+                Click <span className="font-semibold text-icemint">View Certificate</span> on any
                 card to view the credential or upload a real PDF to convert &amp; preview it as an image.
               </p>
             </div>
@@ -206,16 +206,16 @@ export default function CertificationsSection() {
               <button
                 type="button"
                 onClick={() => setShowAddForm((prev) => !prev)}
-                className="inline-flex items-center gap-2 rounded-xl border border-emerald/55 bg-teal/75 px-4 py-2.5 text-xs font-semibold text-mint transition hover:border-mint hover:bg-teal"
+                className="inline-flex items-center gap-2 rounded-xl border border-jade/65 bg-jade/25 px-4 py-2.5 text-xs font-semibold text-icemint transition hover:border-seafoam hover:bg-jade/40"
               >
-                {showAddForm ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4 text-mint" />}
+                {showAddForm ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4 text-seafoam" />}
                 {showAddForm ? 'Cancel' : 'Add Certificate'}
               </button>
               <a
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald to-mint px-4 py-2.5 text-xs font-bold text-ocean-deep shadow-lg shadow-mint/15 transition hover:brightness-105"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-seafoam to-icemint px-4 py-2.5 text-xs font-bold text-forest shadow-lg shadow-forest-deep/30 transition hover:brightness-105"
               >
                 <Linkedin className="h-4 w-4" />
                 LinkedIn Profile
@@ -228,9 +228,9 @@ export default function CertificationsSection() {
         {showAddForm && (
           <form
             onSubmit={handleAddCertificate}
-            className="animate-modal-pop mt-8 rounded-2xl border border-emerald/45 bg-ocean-deep/90 p-6 shadow-xl"
+            className="animate-modal-pop mt-8 rounded-2xl border border-jade/60 bg-forest-deep/90 p-6 shadow-xl"
           >
-            <h3 className="text-sm font-bold text-snow">Add a New Certificate (Supports PDF to Image)</h3>
+            <h3 className="text-sm font-bold text-icemint">Add a New Certificate (Supports PDF to Image)</h3>
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <input
                 type="text"
@@ -238,7 +238,7 @@ export default function CertificationsSection() {
                 placeholder="Certificate title (e.g. AWS Cloud Practitioner)"
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
-                className="rounded-xl border border-teal bg-ocean px-3.5 py-2.5 text-xs text-snow placeholder-mist/60 focus:border-mint focus:outline-none"
+                className="rounded-xl border border-jade/50 bg-forest px-3.5 py-2.5 text-xs text-icemint placeholder-seafoam/60 focus:border-seafoam focus:outline-none"
               />
               <input
                 type="text"
@@ -246,28 +246,28 @@ export default function CertificationsSection() {
                 placeholder="Issuer (e.g. NPTEL / AWS / Coursera)"
                 value={form.issuer}
                 onChange={(e) => setForm({ ...form, issuer: e.target.value })}
-                className="rounded-xl border border-teal bg-ocean px-3.5 py-2.5 text-xs text-snow placeholder-mist/60 focus:border-mint focus:outline-none"
+                className="rounded-xl border border-jade/50 bg-forest px-3.5 py-2.5 text-xs text-icemint placeholder-seafoam/60 focus:border-seafoam focus:outline-none"
               />
               <input
                 type="text"
                 placeholder="Date (e.g. Oct 2026)"
                 value={form.date}
                 onChange={(e) => setForm({ ...form, date: e.target.value })}
-                className="rounded-xl border border-teal bg-ocean px-3.5 py-2.5 text-xs text-snow placeholder-mist/60 focus:border-mint focus:outline-none"
+                className="rounded-xl border border-jade/50 bg-forest px-3.5 py-2.5 text-xs text-icemint placeholder-seafoam/60 focus:border-seafoam focus:outline-none"
               />
               <input
                 type="text"
                 placeholder="Credential ID or Roll No (optional)"
                 value={form.credentialId}
                 onChange={(e) => setForm({ ...form, credentialId: e.target.value })}
-                className="rounded-xl border border-teal bg-ocean px-3.5 py-2.5 text-xs text-snow placeholder-mist/60 focus:border-mint focus:outline-none"
+                className="rounded-xl border border-jade/50 bg-forest px-3.5 py-2.5 text-xs text-icemint placeholder-seafoam/60 focus:border-seafoam focus:outline-none"
               />
               <input
                 type="url"
                 placeholder="External link (optional)"
                 value={form.credentialUrl}
                 onChange={(e) => setForm({ ...form, credentialUrl: e.target.value })}
-                className="rounded-xl border border-teal bg-ocean px-3.5 py-2.5 text-xs text-snow placeholder-mist/60 focus:border-mint focus:outline-none sm:col-span-2"
+                className="rounded-xl border border-jade/50 bg-forest px-3.5 py-2.5 text-xs text-icemint placeholder-seafoam/60 focus:border-seafoam focus:outline-none sm:col-span-2"
               />
             </div>
             <textarea
@@ -275,16 +275,16 @@ export default function CertificationsSection() {
               placeholder="Score or brief summary (optional)"
               value={form.summary}
               onChange={(e) => setForm({ ...form, summary: e.target.value })}
-              className="mt-4 w-full rounded-xl border border-teal bg-ocean px-3.5 py-2.5 text-xs text-snow placeholder-mist/60 focus:border-mint focus:outline-none"
+              className="mt-4 w-full rounded-xl border border-jade/50 bg-forest px-3.5 py-2.5 text-xs text-icemint placeholder-seafoam/60 focus:border-seafoam focus:outline-none"
             />
 
             {/* PDF / Image upload converter */}
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-teal bg-ocean/70 p-4">
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-emerald/55 bg-teal/75 px-3.5 py-2 text-xs font-semibold text-mint transition hover:bg-teal">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-jade/45 bg-forest/75 p-4">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-jade/65 bg-jade/25 px-3.5 py-2 text-xs font-semibold text-icemint transition hover:bg-jade/40">
                 {convertingFormPdf ? (
-                  <Loader2 className="h-4 w-4 animate-spin text-mint" />
+                  <Loader2 className="h-4 w-4 animate-spin text-seafoam" />
                 ) : (
-                  <FileUp className="h-4 w-4 text-mint" />
+                  <FileUp className="h-4 w-4 text-seafoam" />
                 )}
                 <span>
                   {convertingFormPdf
@@ -300,15 +300,15 @@ export default function CertificationsSection() {
               </label>
 
               {formImages.length > 0 && (
-                <div className="flex items-center gap-3 text-xs font-semibold text-mint">
-                  <FileImage className="h-4 w-4" />
+                <div className="flex items-center gap-3 text-xs font-semibold text-icemint">
+                  <FileImage className="h-4 w-4 text-seafoam" />
                   <span>
                     Converted {formFileName} ({formImages.length} page{formImages.length > 1 ? 's' : ''})
                   </span>
                 </div>
               )}
               {formPdfError && (
-                <p className="text-xs font-medium text-mint">{formPdfError}</p>
+                <p className="text-xs font-medium text-icemint">{formPdfError}</p>
               )}
             </div>
 
@@ -316,7 +316,7 @@ export default function CertificationsSection() {
               <button
                 type="submit"
                 disabled={convertingFormPdf}
-                className="rounded-xl bg-gradient-to-r from-emerald to-mint px-5 py-2 text-xs font-bold text-ocean-deep transition hover:brightness-105 disabled:opacity-60"
+                className="rounded-xl bg-gradient-to-r from-seafoam to-icemint px-5 py-2 text-xs font-bold text-forest transition hover:brightness-105 disabled:opacity-60"
               >
                 Save Certificate
               </button>
@@ -344,14 +344,14 @@ export default function CertificationsSection() {
                           <span
                             className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-bold ${theme.badge}`}
                           >
-                            <BadgeCheck className="h-3.5 w-3.5 text-mint" />
+                            <BadgeCheck className="h-3.5 w-3.5 text-seafoam" />
                             {cert.badge}
                           </span>
                         )}
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="rounded-full border border-teal bg-ocean-deep/80 px-2.5 py-1 text-[11px] font-semibold text-mint">
+                        <span className="rounded-full border border-jade/50 bg-forest-deep/85 px-2.5 py-1 text-[11px] font-semibold text-icemint">
                           {cert.date}
                         </span>
                         {cert.isCustom && (
@@ -359,7 +359,7 @@ export default function CertificationsSection() {
                             type="button"
                             onClick={() => handleRemoveCustom(cert.id)}
                             aria-label="Remove added certificate"
-                            className="rounded-lg border border-teal bg-ocean-deep p-1.5 text-mist transition hover:text-mint"
+                            className="rounded-lg border border-jade/45 bg-forest-deep p-1.5 text-seafoam transition hover:text-icemint"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -367,11 +367,11 @@ export default function CertificationsSection() {
                       </div>
                     </div>
 
-                    <h3 className="mt-4 text-lg font-bold text-snow">{cert.title}</h3>
-                    <p className="mt-1 text-sm font-semibold text-mint">{cert.issuer}</p>
+                    <h3 className="mt-4 text-lg font-bold text-icemint">{cert.title}</h3>
+                    <p className="mt-1 text-sm font-semibold text-seafoam">{cert.issuer}</p>
 
                     {cert.summary && (
-                      <p className="mt-2.5 text-xs leading-relaxed text-mist sm:text-sm">
+                      <p className="mt-2.5 text-xs leading-relaxed text-icemint/80 sm:text-sm">
                         {cert.summary}
                       </p>
                     )}
@@ -381,7 +381,7 @@ export default function CertificationsSection() {
                       <button
                         type="button"
                         onClick={() => setSelectedCert(cert)}
-                        className="mt-4 block w-full overflow-hidden rounded-xl border border-teal bg-ocean-deep text-left transition hover:border-mint"
+                        className="mt-4 block w-full overflow-hidden rounded-xl border border-jade/50 bg-forest-deep text-left transition hover:border-seafoam"
                       >
                         <img
                           src={cardImages[0]}
@@ -392,19 +392,19 @@ export default function CertificationsSection() {
                     )}
 
                     {cert.credentialId && (
-                      <p className="mt-3 inline-block rounded-lg border border-teal bg-ocean-deep/80 px-2.5 py-1 font-mono text-[11px] font-semibold text-mint">
+                      <p className="mt-3 inline-block rounded-lg border border-jade/50 bg-forest-deep/80 px-2.5 py-1 font-mono text-[11px] font-semibold text-icemint">
                         {cert.credentialId}
                       </p>
                     )}
                   </div>
 
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-teal pt-4">
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-jade/40 pt-4">
                     <button
                       type="button"
                       onClick={() => setSelectedCert(cert)}
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition ${theme.btn}`}
                     >
-                      <Eye className="h-3.5 w-3.5 text-mint" />
+                      <Eye className="h-3.5 w-3.5 text-seafoam" />
                       {cardImages.length > 0 ? 'View Certificate Image' : 'View Certificate'}
                     </button>
 
@@ -413,7 +413,7 @@ export default function CertificationsSection() {
                         href={cert.credentialUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-bold text-emerald transition hover:text-mint"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-seafoam transition hover:text-icemint"
                       >
                         LinkedIn
                         <ExternalLink className="h-3.5 w-3.5" />

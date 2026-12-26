@@ -15,7 +15,7 @@ export const PROFILE = {
 export const SKILL_CATEGORIES = [
   {
     title: 'Frontend & UI Engineering',
-    accent: 'bg-[#AAFFC7]',
+    accent: 'bg-[#E4EEEA]',
     description:
       'Crafting responsive, accessible user interfaces with modern component architectures.',
     skills: [
@@ -29,7 +29,7 @@ export const SKILL_CATEGORIES = [
   },
   {
     title: 'Backend, APIs & Data',
-    accent: 'bg-[#67C090]',
+    accent: 'bg-[#A9CDB8]',
     description:
       'Designing structured APIs, authentication flows, and analytical workflows.',
     skills: [
@@ -42,7 +42,7 @@ export const SKILL_CATEGORIES = [
   },
   {
     title: 'AWS Cloud & Serverless',
-    accent: 'bg-[#215B63]',
+    accent: 'bg-[#3E8E7E]',
     description:
       'Deploying scalable, low-maintenance applications using managed AWS services.',
     skills: [
@@ -71,8 +71,8 @@ export const PROJECTS = [
     subtitle: 'Serverless Healthcare Scheduling on AWS',
     category: 'Full-Stack & Cloud',
     featured: true,
-    accentGradient: 'from-[#124170] via-[#215B63] to-[#67C090]/45',
-    badgeColor: 'border-[#AAFFC7]/45 bg-[#124170]/85 text-[#AAFFC7]',
+    accentGradient: 'from-[#123B36] via-[#0B2723] to-[#3E8E7E]/55',
+    badgeColor: 'border-[#A9CDB8]/45 bg-[#123B36]/90 text-[#E4EEEA]',
     stack: ['React', 'Amazon S3', 'AWS Lambda', 'API Gateway', 'DynamoDB', 'SNS'],
     shortSummary:
       'Serverless hospital appointment booking web app hosted on Amazon S3 with AWS Lambda, DynamoDB storage, and SNS notifications.',
@@ -91,8 +91,8 @@ export const PROJECTS = [
     subtitle: 'TypeScript Health Monitoring Application',
     category: 'AI & Data',
     featured: true,
-    accentGradient: 'from-[#215B63] via-[#124170] to-[#67C090]/45',
-    badgeColor: 'border-[#67C090]/55 bg-[#124170]/85 text-[#AAFFC7]',
+    accentGradient: 'from-[#0B2723] via-[#123B36] to-[#3E8E7E]/55',
+    badgeColor: 'border-[#3E8E7E]/70 bg-[#123B36]/90 text-[#A9CDB8]',
     stack: ['TypeScript', 'Web UI', 'Health Tech'],
     shortSummary:
       'TypeScript-powered health monitoring and diagnostic interface structured for clarity and type-safe application logic.',
@@ -111,8 +111,8 @@ export const PROJECTS = [
     subtitle: 'Multi-Location Forecast & Telemetry App',
     category: 'Frontend & UI',
     featured: true,
-    accentGradient: 'from-[#124170] via-[#215B63] to-[#AAFFC7]/35',
-    badgeColor: 'border-[#AAFFC7]/45 bg-[#124170]/85 text-[#AAFFC7]',
+    accentGradient: 'from-[#123B36] via-[#3E8E7E]/45 to-[#A9CDB8]/25',
+    badgeColor: 'border-[#A9CDB8]/45 bg-[#123B36]/90 text-[#E4EEEA]',
     stack: ['JavaScript', 'HTML5', 'CSS3', 'Weather API'],
     shortSummary:
       'Real-time weather monitoring dashboard displaying forecasts, wind speed, and humidity metrics across multiple locations.',
